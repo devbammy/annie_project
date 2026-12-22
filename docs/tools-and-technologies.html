@@ -1,116 +1,336 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Tools and Technologies – ITAD Prototype</title>
-<style>
-  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
-  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color: #1f2933; font-size: 10.5pt; line-height: 1.4; }
-  h1 { font-size: 19pt; margin: 0 0 2pt; color: #102a43; }
-  .subtitle { color: #52606d; margin: 0 0 14pt; font-size: 10pt; }
-  h2 { font-size: 14pt; color: #102a43; border-bottom: 2px solid #334e68; padding-bottom: 3pt; margin: 18pt 0 8pt; }
-  h3 { font-size: 11pt; color: #334e68; margin: 12pt 0 5pt; }
-  table { width: 100%; border-collapse: collapse; margin-bottom: 6pt; page-break-inside: avoid; }
-  th, td { text-align: left; vertical-align: top; padding: 4pt 7pt; border: 1px solid #d9e2ec; }
-  th { background: #f0f4f8; font-weight: 600; color: #243b53; }
-  td:first-child { width: 34%; font-weight: 600; }
-  .planned td:first-child { width: 30%; }
-  .planned td:last-child { width: 30%; }
-  p.note { color: #52606d; font-size: 9.5pt; }
-  .group { break-inside: avoid; page-break-inside: avoid; }
-  ul { margin: 4pt 0; padding-left: 16pt; }
-</style>
-</head>
-<body>
+  <head>
+    <meta charset="utf-8" />
+    <title>Tools and Technologies – ITAD Prototype</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 18mm 16mm 18mm 16mm;
+      }
+      body {
+        font-family: "Segoe UI", Calibri, Arial, sans-serif;
+        color: #1f2933;
+        font-size: 10.5pt;
+        line-height: 1.4;
+      }
+      h1 {
+        font-size: 19pt;
+        margin: 0 0 2pt;
+        color: #102a43;
+      }
+      .subtitle {
+        color: #52606d;
+        margin: 0 0 14pt;
+        font-size: 10pt;
+      }
+      h2 {
+        font-size: 14pt;
+        color: #102a43;
+        border-bottom: 2px solid #334e68;
+        padding-bottom: 3pt;
+        margin: 18pt 0 8pt;
+      }
+      h3 {
+        font-size: 11pt;
+        color: #334e68;
+        margin: 12pt 0 5pt;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 6pt;
+        page-break-inside: avoid;
+      }
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 4pt 7pt;
+        border: 1px solid #d9e2ec;
+      }
+      th {
+        background: #f0f4f8;
+        font-weight: 600;
+        color: #243b53;
+      }
+      td:first-child {
+        width: 34%;
+        font-weight: 600;
+      }
+      .planned td:first-child {
+        width: 30%;
+      }
+      .planned td:last-child {
+        width: 30%;
+      }
+      p.note {
+        color: #52606d;
+        font-size: 9.5pt;
+      }
+      .group {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      ul {
+        margin: 4pt 0;
+        padding-left: 16pt;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Tools and Technologies</h1>
+    <p class="subtitle">
+      Design and Implementation of a Web-Based Reporting and Erasure-Certificate
+      Prototype for IT Asset Disposition Services
+    </p>
 
-<h1>Tools and Technologies</h1>
-<p class="subtitle">Design and Implementation of a Web-Based Reporting and Erasure-Certificate Prototype for IT Asset Disposition Services</p>
+    <h2>1. Already in the project</h2>
 
-<h2>1. Already in the project</h2>
+    <div class="group">
+      <h3>Languages and runtime</h3>
+      <table>
+        <tr>
+          <th>Tool</th>
+          <th>Purpose</th>
+        </tr>
+        <tr>
+          <td>Node.js 26</td>
+          <td>Runs the backend</td>
+        </tr>
+        <tr>
+          <td>TypeScript 7</td>
+          <td>Language for both backend and frontend</td>
+        </tr>
+        <tr>
+          <td>npm workspaces</td>
+          <td>Manages the backend and frontend as one project</td>
+        </tr>
+      </table>
+    </div>
 
-<div class="group"><h3>Languages and runtime</h3>
-<table>
-  <tr><th>Tool</th><th>Purpose</th></tr>
-  <tr><td>Node.js 26</td><td>Runs the backend</td></tr>
-  <tr><td>TypeScript 7</td><td>Language for both backend and frontend</td></tr>
-  <tr><td>npm workspaces</td><td>Manages the backend and frontend as one project</td></tr>
-</table></div>
+    <div class="group">
+      <h3>Backend (API)</h3>
+      <table>
+        <tr>
+          <th>Tool</th>
+          <th>Purpose</th>
+        </tr>
+        <tr>
+          <td>Fastify 5</td>
+          <td>REST API framework</td>
+        </tr>
+        <tr>
+          <td>@fastify/jwt</td>
+          <td>Login tokens (JWT)</td>
+        </tr>
+        <tr>
+          <td>@fastify/cors</td>
+          <td>Lets the frontend call the API</td>
+        </tr>
+        <tr>
+          <td>@fastify/swagger + swagger-ui</td>
+          <td>Automatic API documentation at <code>/docs</code></td>
+        </tr>
+        <tr>
+          <td>fastify-plugin</td>
+          <td>Shares the login and role checks across the app</td>
+        </tr>
+        <tr>
+          <td>bcryptjs</td>
+          <td>Password hashing</td>
+        </tr>
+        <tr>
+          <td>Zod 4</td>
+          <td>Validates input and environment settings</td>
+        </tr>
+        <tr>
+          <td>Node <code>crypto</code> (SHA-256)</td>
+          <td>Hash chain for custody events, PDF hashes, verification codes</td>
+        </tr>
+      </table>
+    </div>
 
-<div class="group"><h3>Backend (API)</h3>
-<table>
-  <tr><th>Tool</th><th>Purpose</th></tr>
-  <tr><td>Fastify 5</td><td>REST API framework</td></tr>
-  <tr><td>@fastify/jwt</td><td>Login tokens (JWT)</td></tr>
-  <tr><td>@fastify/cors</td><td>Lets the frontend call the API</td></tr>
-  <tr><td>@fastify/swagger + swagger-ui</td><td>Automatic API documentation at <code>/docs</code></td></tr>
-  <tr><td>fastify-plugin</td><td>Shares the login and role checks across the app</td></tr>
-  <tr><td>bcryptjs</td><td>Password hashing</td></tr>
-  <tr><td>Zod 4</td><td>Validates input and environment settings</td></tr>
-  <tr><td>Node <code>crypto</code> (SHA-256)</td><td>Hash chain for custody events, PDF hashes, verification codes</td></tr>
-</table></div>
+    <div class="group">
+      <h3>Database</h3>
+      <table>
+        <tr>
+          <th>Tool</th>
+          <th>Purpose</th>
+        </tr>
+        <tr>
+          <td>PostgreSQL 17</td>
+          <td>Relational database</td>
+        </tr>
+        <tr>
+          <td>Drizzle ORM</td>
+          <td>Defines tables in TypeScript and runs queries</td>
+        </tr>
+        <tr>
+          <td>drizzle-kit</td>
+          <td>Generates and applies SQL migrations</td>
+        </tr>
+        <tr>
+          <td>pg (node-postgres)</td>
+          <td>Database driver</td>
+        </tr>
+      </table>
+    </div>
 
-<div class="group"><h3>Database</h3>
-<table>
-  <tr><th>Tool</th><th>Purpose</th></tr>
-  <tr><td>PostgreSQL 17</td><td>Relational database</td></tr>
-  <tr><td>Drizzle ORM</td><td>Defines tables in TypeScript and runs queries</td></tr>
-  <tr><td>drizzle-kit</td><td>Generates and applies SQL migrations</td></tr>
-  <tr><td>pg (node-postgres)</td><td>Database driver</td></tr>
-</table></div>
+    <div class="group">
+      <h3>PDF reports and certificates</h3>
+      <table>
+        <tr>
+          <th>Tool</th>
+          <th>Purpose</th>
+        </tr>
+        <tr>
+          <td>PDFKit</td>
+          <td>Builds the erasure-certificate and report PDFs</td>
+        </tr>
+        <tr>
+          <td>qrcode</td>
+          <td>Puts the QR code for checking authenticity on each PDF</td>
+        </tr>
+      </table>
+    </div>
 
-<div class="group"><h3>PDF reports and certificates</h3>
-<table>
-  <tr><th>Tool</th><th>Purpose</th></tr>
-  <tr><td>PDFKit</td><td>Builds the erasure-certificate and report PDFs</td></tr>
-  <tr><td>qrcode</td><td>Puts the QR code for checking authenticity on each PDF</td></tr>
-</table></div>
+    <div class="group">
+      <h3>Frontend</h3>
+      <table>
+        <tr>
+          <th>Tool</th>
+          <th>Purpose</th>
+        </tr>
+        <tr>
+          <td>React 19</td>
+          <td>User interface</td>
+        </tr>
+        <tr>
+          <td>React Router 8</td>
+          <td>Page navigation (login, assets, reports, public verify page)</td>
+        </tr>
+        <tr>
+          <td>Vite 8</td>
+          <td>Dev server and production build</td>
+        </tr>
+        <tr>
+          <td>oxlint</td>
+          <td>Code linting</td>
+        </tr>
+      </table>
+    </div>
 
-<div class="group"><h3>Frontend</h3>
-<table>
-  <tr><th>Tool</th><th>Purpose</th></tr>
-  <tr><td>React 19</td><td>User interface</td></tr>
-  <tr><td>React Router 8</td><td>Page navigation (login, assets, reports, public verify page)</td></tr>
-  <tr><td>Vite 8</td><td>Dev server and production build</td></tr>
-  <tr><td>oxlint</td><td>Code linting</td></tr>
-</table></div>
+    <div class="group">
+      <h3>Testing and test data</h3>
+      <table>
+        <tr>
+          <th>Tool</th>
+          <th>Purpose</th>
+        </tr>
+        <tr>
+          <td>Vitest 5</td>
+          <td>Unit tests and API tests</td>
+        </tr>
+        <tr>
+          <td>Faker (@faker-js/faker)</td>
+          <td>Generates the synthetic test data</td>
+        </tr>
+        <tr>
+          <td>tsx</td>
+          <td>Runs TypeScript directly (dev server, seed script)</td>
+        </tr>
+      </table>
+    </div>
 
-<div class="group"><h3>Testing and test data</h3>
-<table>
-  <tr><th>Tool</th><th>Purpose</th></tr>
-  <tr><td>Vitest 5</td><td>Unit tests and API tests</td></tr>
-  <tr><td>Faker (@faker-js/faker)</td><td>Generates the synthetic test data</td></tr>
-  <tr><td>tsx</td><td>Runs TypeScript directly (dev server, seed script)</td></tr>
-</table></div>
+    <div class="group">
+      <h3>Development environment</h3>
+      <table>
+        <tr>
+          <th>Tool</th>
+          <th>Purpose</th>
+        </tr>
+        <tr>
+          <td>Git</td>
+          <td>Version control</td>
+        </tr>
+        <tr>
+          <td>Docker Compose</td>
+          <td>Defines a local PostgreSQL database for development</td>
+        </tr>
+        <tr>
+          <td>WebStorm / VS Code</td>
+          <td>Code editors</td>
+        </tr>
+      </table>
+    </div>
 
-<div class="group"><h3>Development environment</h3>
-<table>
-  <tr><th>Tool</th><th>Purpose</th></tr>
-  <tr><td>Git</td><td>Version control</td></tr>
-  <tr><td>Docker Compose</td><td>Defines a local PostgreSQL database for development</td></tr>
-  <tr><td>WebStorm / VS Code</td><td>Code editors</td></tr>
-</table></div>
+    <div class="group">
+      <h2>2. Planned</h2>
+      <table class="planned">
+        <tr>
+          <th>Tool</th>
+          <th>Purpose</th>
+          <th>Status</th>
+        </tr>
+        <tr>
+          <td>Docker Desktop or a local PostgreSQL install</td>
+          <td>Runs the database</td>
+          <td>Required</td>
+        </tr>
+        <tr>
+          <td>nwipe</td>
+          <td>Overwrites HDDs in the practical erasure tests (NIST “Clear”)</td>
+          <td>Optional part of the thesis</td>
+        </tr>
+        <tr>
+          <td>nvme-cli</td>
+          <td><code>nvme sanitize</code> on NVMe SSDs (NIST “Purge”)</td>
+          <td>Optional part of the thesis</td>
+        </tr>
+        <tr>
+          <td>hdparm</td>
+          <td>ATA Secure Erase on SATA drives (NIST “Purge”)</td>
+          <td>Optional part of the thesis</td>
+        </tr>
+        <tr>
+          <td>Test drives + Linux live USB (e.g. ShredOS)</td>
+          <td>Hardware and boot environment for the erasure tests</td>
+          <td>Optional part of the thesis</td>
+        </tr>
+        <tr>
+          <td>Integration tests on PostgreSQL (Vitest)</td>
+          <td>Testing the API end to end</td>
+          <td>Planned</td>
+        </tr>
+        <tr>
+          <td>Usability testing with test users</td>
+          <td>
+            Evaluating the web front end with a task script and the System
+            Usability Scale (SUS)
+          </td>
+          <td>Planned (SUS suggested)</td>
+        </tr>
+        <tr>
+          <td>React Testing Library or Playwright</td>
+          <td>Frontend tests</td>
+          <td>Suggested, not chosen yet</td>
+        </tr>
+      </table>
+    </div>
 
-<div class="group"><h2>2. Planned</h2>
-<table class="planned">
-  <tr><th>Tool</th><th>Purpose</th><th>Status</th></tr>
-  <tr><td>Docker Desktop or a local PostgreSQL install</td><td>Runs the database</td><td>Required</td></tr>
-  <tr><td>nwipe</td><td>Overwrites HDDs in the practical erasure tests (NIST “Clear”)</td><td>Optional part of the thesis</td></tr>
-  <tr><td>nvme-cli</td><td><code>nvme sanitize</code> on NVMe SSDs (NIST “Purge”)</td><td>Optional part of the thesis</td></tr>
-  <tr><td>hdparm</td><td>ATA Secure Erase on SATA drives (NIST “Purge”)</td><td>Optional part of the thesis</td></tr>
-  <tr><td>Test drives + Linux live USB (e.g. ShredOS)</td><td>Hardware and boot environment for the erasure tests</td><td>Optional part of the thesis</td></tr>
-  <tr><td>Integration tests on PostgreSQL (Vitest)</td><td>Testing the API end to end</td><td>Planned</td></tr>
-  <tr><td>Usability testing with test users</td><td>Evaluating the web front end with a task script and the System Usability Scale (SUS)</td><td>Planned (SUS suggested)</td></tr>
-  <tr><td>React Testing Library or Playwright</td><td>Frontend tests</td><td>Suggested, not chosen yet</td></tr>
-</table></div>
-
-<h2>3. Standards and regulations</h2>
-<p>These define the system’s requirements and are covered in the theory part:</p>
-<ul>
-  <li>EU WEEE Directive 2012/19/EU</li>
-  <li>ESG / CSRD sustainability reporting (ESRS E5 – resource use and circular economy)</li>
-  <li>NIST SP 800-88 – Guidelines for Media Sanitization</li>
-  <li>IEEE 2883-2022 – Standard for Sanitizing Storage</li>
-</ul>
-
-</body>
+    <h2>3. Standards and regulations</h2>
+    <p>
+      These define the system’s requirements and are covered in the theory part:
+    </p>
+    <ul>
+      <li>EU WEEE Directive 2012/19/EU</li>
+      <li>
+        ESG / CSRD sustainability reporting (ESRS E5 – resource use and circular
+        economy)
+      </li>
+      <li>NIST SP 800-88 – Guidelines for Media Sanitization</li>
+      <li>IEEE 2883-2022 – Standard for Sanitizing Storage</li>
+    </ul>
+  </body>
 </html>
