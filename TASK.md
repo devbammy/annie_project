@@ -9,19 +9,19 @@ Update it whenever a task changes state, and add a line to [docs/DEVLOG.md](docs
 
 ## Current focus
 
-> **Next step:** Phase 1. Install PostgreSQL (Docker Desktop or a local install), run the migration and seed, and confirm a login works.
+> **Next step:** Phase 2. Build the assets endpoints (2.1–2.3), starting with `GET /api/assets` and customer organization scoping.
 
 | Phase | Status | Done / total |
 | ----- | ------ | ------------ |
 | 0. Project setup | ✅ Done | 12 / 12 |
-| 1. Local environment & database | ⏳ Next | 0 / 5 |
-| 2. Backend: core API | ⬜ To do | 0 / 10 |
+| 1. Local environment & database | ✅ Done | 5 / 5 |
+| 2. Backend: core API | ⏳ Next | 0 / 10 |
 | 3. Backend: documents & verification | ⬜ To do | 1 / 9 |
 | 4. Frontend | ⬜ To do | 2 / 9 |
 | 5. Erasure log import & practical tests (opt) | ⬜ To do | 0 / 7 |
-| 6. Testing & evaluation | ⬜ To do | 3 / 9 |
+| 6. Testing & evaluation | 🟡 Started | 3 / 9 |
 | 7. Thesis writing | ⬜ To do | 1 / 10 |
-| 8. Finalisation | ⬜ To do | 0 / 5 |
+| 8. Finalisation | ⬜ To do | 0 / 6 |
 
 ---
 
@@ -40,13 +40,13 @@ Update it whenever a task changes state, and add a line to [docs/DEVLOG.md](docs
 - [x] 0.11 Frontend skeleton: routing, login page, placeholder pages
 - [x] 0.12 Docs: README, requirements table, tools list (+ PDF), abstract draft
 
-## Phase 1 — Local environment & database ⏳
+## Phase 1 — Local environment & database ✅
 
-- [ ] 1.1 Install Docker Desktop **or** PostgreSQL 17 on Windows
-- [ ] 1.2 Start the database (`docker compose up -d`) and check `.env` → `DATABASE_URL`
-- [ ] 1.3 `npm run db:migrate` — creates the tables
-- [ ] 1.4 `npm run db:seed` — loads synthetic data; check row counts in the database
-- [ ] 1.5 Log in through the frontend as admin and as a customer (end-to-end smoke test)
+- [x] 1.1 Database without installing anything: PGlite (PostgreSQL in WebAssembly) for development and tests; real PostgreSQL (Neon) later for production ([D-14](docs/DECISIONS.md))
+- [x] 1.2 `.env` → `DATABASE_URL=./.data/pglite` (data in `backend/.data/pglite`, git-ignored)
+- [x] 1.3 `npm run db:migrate` — creates the tables (own migration script, works for PGlite and PostgreSQL)
+- [x] 1.4 `npm run db:seed` — 5 organizations, 8 users, 200 assets, 254 drives, 1,069 custody events, 243 erasure records
+- [x] 1.5 Logged in through the frontend as admin, technician and customer (end-to-end smoke test)
 
 ## Phase 2 — Backend: core API
 
@@ -107,7 +107,7 @@ Cross-cutting
 - [x] 6.1 Unit tests: hash chain, canonical JSON
 - [x] 6.2 API tests without a database: health, 401 and 403 checks
 - [x] 6.3 PDF generation test
-- [ ] 6.4 Integration tests against a real PostgreSQL test database (each endpoint, incl. organization scoping)
+- [~] 6.4 Integration tests against a real database (in-memory PGlite per test file) — login done; add one per endpoint, incl. organization scoping
 - [ ] 6.5 Test that tampering with a custody event or a PDF is detected (end to end)
 - [ ] 6.6 Frontend tests (tool to be chosen: React Testing Library or Playwright)
 - [ ] 6.7 Usability test plan: tasks, participants, SUS questionnaire
@@ -133,7 +133,8 @@ Cross-cutting
 - [ ] 8.2 Demo script + demo data
 - [ ] 8.3 Final README (installation, usage)
 - [ ] 8.4 Production build check (backend `npm run build`, frontend `npm run build`)
-- [ ] 8.5 Tag the final version in git
+- [ ] 8.5 Production database: create a Neon project, set `DATABASE_URL=postgres://…?sslmode=require`, run `npm run db:migrate` against it
+- [ ] 8.6 Tag the final version in git
 
 ---
 

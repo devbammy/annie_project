@@ -17,6 +17,9 @@ Add new decisions at the bottom with the next number. Do not delete old ones: if
 | D-10 | 2026-12-21 | **React + Vite** frontend | Widely used; fast development build. | Vue, server-rendered pages |
 | D-11 | 2026-12-21 | **Vitest** for tests, **Faker** with a fixed seed for synthetic data | Same runner for all tests; seeded data is reproducible for the thesis. | Jest |
 | D-12 | 2026-12-21 | NIST SP 800-88 cited **without section numbers** in code/docs for now | A newer revision (Rev. 2) has replaced Rev. 1; the thesis must pick one. | — |
+| D-13 | 2026-12-22 | **Node.js confirmed** as the backend stack (answers Q-1) | Confirmed by Aniebiet; replaces the "to confirm" status of D-01. | Python + FastAPI |
+| D-14 | 2026-12-22 | **PGlite** for development and tests; **Neon** (hosted PostgreSQL) for production. `DATABASE_URL` picks the driver: a folder or `memory://` → PGlite, `postgres://…` → node-postgres | Nothing to install on the dev machine; PGlite is real PostgreSQL (WebAssembly), so the same schema and SQL migrations run on both. Each test file gets a fresh in-memory database. | Local PostgreSQL / Docker, embedded-postgres, SQLite (not PostgreSQL) |
+| D-15 | 2026-12-22 | Migrations applied by **our own script** (`src/db/migrate.ts`, Drizzle's migrator); drizzle-kit only generates them | One command works for both PGlite and PostgreSQL, and tests can migrate their in-memory database. | `drizzle-kit migrate` |
 
 ## Open questions
 
@@ -24,9 +27,8 @@ To decide with Aniebiet (and the supervisor, where needed). When one is decided,
 
 | # | Question | Notes |
 | - | -------- | ----- |
-| Q-1 | Is Node.js accepted instead of FastAPI? | Both are allowed by the brief; switching later is costly. |
 | Q-2 | Which NIST SP 800-88 revision does the thesis follow? | Rev. 1 (2014) or Rev. 2. |
 | Q-3 | Which ESG/WEEE metrics go in the summary report? | Suggestion: weight per WEEE category, reuse vs recycling share, devices erased/destroyed, CO₂ avoided (if a source for factors is found). |
 | Q-4 | Will the optional practical erasure tests be done? | Needs test drives and a Linux live USB (phase 5). |
 | Q-5 | Is a commercial ITAD company involved (real requirements, test users)? | Affects usability testing and requirements. |
-| Q-6 | Does the prototype need to be deployed online for the evaluation? | Local demo may be enough. |
+| Q-6 | Where will the app (backend + frontend) be hosted for production / evaluation? | The database will be Neon (D-14); hosting for the backend and frontend is not chosen yet. |

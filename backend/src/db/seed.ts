@@ -10,7 +10,7 @@
 import { faker } from "@faker-js/faker";
 import bcrypt from "bcryptjs";
 import { sql } from "drizzle-orm";
-import { db, pool } from "./client.js";
+import { db, closeDb } from "./client.js";
 import * as s from "./schema.js";
 import { custodyEventHash } from "../lib/hash.js";
 
@@ -147,4 +147,4 @@ main()
     console.error(err);
     process.exitCode = 1;
   })
-  .finally(() => pool.end());
+  .finally(() => closeDb());

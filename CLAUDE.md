@@ -17,6 +17,7 @@ After any work that changes the project, before ending the session:
 - `npm test` — backend tests (Vitest); `npm run typecheck -w backend`
 - `npm run build -w frontend`, `npm run lint -w frontend`
 - `npm run db:generate` after changing `backend/src/db/schema.ts`; `npm run db:migrate`; `npm run db:seed`
+- Database: `DATABASE_URL` folder/`memory://` → PGlite, `postgres://…` → PostgreSQL (Neon in production). A PGlite folder allows one process at a time: stop the dev server before `db:migrate` / `db:seed` / `db:studio`. Tests use in-memory PGlite automatically.
 
 ## Conventions
 

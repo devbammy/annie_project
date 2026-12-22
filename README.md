@@ -7,7 +7,7 @@ Erasure-Certificate Prototype for IT Asset Disposition Services* (see [Intro.md]
 
 | Layer     | Technology                                                       |
 | --------- | ---------------------------------------------------------------- |
-| Database  | PostgreSQL 17, schema + migrations with Drizzle ORM              |
+| Database  | PostgreSQL: PGlite (in-process) for dev/tests, Neon in production; Drizzle ORM |
 | Back end  | Node.js + TypeScript, Fastify REST API, JWT auth with roles      |
 | Front end | React + TypeScript (Vite), React Router                          |
 | PDFs      | PDFKit + `qrcode`; SHA-256 of each issued PDF stored for checks  |
@@ -24,7 +24,8 @@ annie_project/
 │   │   ├── config.ts            # environment variables (validated with zod)
 │   │   ├── db/
 │   │   │   ├── schema.ts        # ← all tables and enums (the data model)
-│   │   │   ├── client.ts        # PostgreSQL connection
+│   │   │   ├── client.ts        # DB connection: PGlite or PostgreSQL, chosen by DATABASE_URL
+│   │   │   ├── migrate.ts       # applies the SQL migrations (npm run db:migrate)
 │   │   │   ├── seed.ts          # synthetic test-data generator
 │   │   │   └── migrations/      # generated SQL migrations
 │   │   ├── plugins/auth.ts      # JWT login + role-based access (admin / technician / customer)
@@ -52,7 +53,7 @@ annie_project/
 │   ├── requirements.md          # requirements traced to WEEE / ESG / NIST / IEEE
 │   └── thesis/                  # theory-part notes
 ├── tools/erasure-import/        # logs from practical erasure tests on test drives
-└── docker-compose.yml           # local PostgreSQL
+└── docker-compose.yml           # optional: local PostgreSQL server instead of PGlite
 ```
 
 ## Data model
@@ -66,12 +67,11 @@ organizations ─┬─< users
 
 ## Getting started
 
-Requires Node.js 22+ and PostgreSQL (via Docker Desktop, or a local install).
+Requires only Node.js 22+. The database runs inside Node with PGlite, stored in `backend/.data/pglite`.
 
 ```powershell
 npm install
 copy .env.example .env      # then adjust if needed
-docker compose up -d        # or use your own PostgreSQL and set DATABASE_URL
 npm run db:migrate          # create tables
 npm run db:seed             # fill with synthetic data
 npm run dev:backend         # http://localhost:3000  (API docs: /docs)
