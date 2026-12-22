@@ -43,7 +43,12 @@ annie_project/
 │       ├── auth/                # login state
 │       ├── components/Layout.tsx
 │       └── pages/               # Login, Assets, AssetDetail, Documents, Verify (public)
+├── TASK.md                      # ← progress tracker: what is built / left
 ├── docs/
+│   ├── DEVLOG.md                # dated log of each work session
+│   ├── ARCHITECTURE.md          # components, data model, roles, API status
+│   ├── DECISIONS.md             # design decisions + open questions
+│   ├── TESTING.md               # test plan and test-case status
 │   ├── requirements.md          # requirements traced to WEEE / ESG / NIST / IEEE
 │   └── thesis/                  # theory-part notes
 ├── tools/erasure-import/        # logs from practical erasure tests on test drives
@@ -78,12 +83,16 @@ Demo users created by the seed: `admin@itad.test`, `tech1@itad.test`,
 
 After changing `backend/src/db/schema.ts`, run `npm run db:generate` to create a new migration.
 
-## Status
+## Status and documentation
 
-| Done                                              | To do                                              |
-| ------------------------------------------------- | -------------------------------------------------- |
-| Database schema + first migration                 | Asset, custody, erasure and document endpoints (currently return 501) |
-| Login, JWT, role checks                           | WEEE/ESG report PDF                                |
-| Hash-chained custody events (with tests)          | nwipe / nvme-cli log importers                     |
-| Erasure-certificate PDF with QR code (with test)  | Front-end pages beyond login                       |
-| Synthetic data generator                          | Integration tests against a real database, usability tests |
+Progress is tracked in **[TASK.md](TASK.md)**. Other project docs:
+
+| Document | Contents |
+| -------- | -------- |
+| [TASK.md](TASK.md) | All tasks by phase: done, in progress, to do; current focus |
+| [docs/DEVLOG.md](docs/DEVLOG.md) | Dated log of each work session |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Components, data model, roles, API endpoints and their status |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | Design decisions with reasons; open questions |
+| [docs/TESTING.md](docs/TESTING.md) | Test plan, test cases and status, usability and erasure test plans |
+| [docs/requirements.md](docs/requirements.md) | Requirements traced to WEEE / ESG / NIST / IEEE |
+| [docs/tools-and-technologies.pdf](docs/tools-and-technologies.pdf) | Tools and technologies list |
